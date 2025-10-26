@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oma's task 5</title>
+</head>
+<body>
+    <script>
+      
+      let score = 0; 
+      const userName = prompt("What is your name..."); // string
+      let playAgain = false; // boolean
+
+      // --- QUESTIONS ARRAY ---
+      const questions = [
+        {
+          prompt:
+            "1.What data type is used to store true or false values?",
+          answer: "boolean",
+        },
+        {
+          prompt: "2.If else and switch are types of control flow statements. True or False?",
+          answer: "true",
+        },
+        {
+          prompt: "3.What function is used to print output to the console?",
+          answer: "console.log",
+        },
+        {
+          prompt: "4. What will 'typeof \"Hello\"' return?",
+          answer: "string",
+        },
+        {
+          prompt: "5. Which built-in method converts a string to lowercase?",
+          answer: "tolowercase",
+        },
+        {
+          prompt:
+            "6. True or False: JavaScript can run both in the browser and on a server.",
+          answer: "true",
+        },
+      ];
+
+      // --- MAIN QUIZ LOOP ---
+      do {
+        score = 0;
+        const incorrect = [];
+
+        console.log(
+          `\nWelcome ${userName}! Let's start your JavaScript quiz!\n`
+        );
+
+        // Loop through all questions
+        for (let i = 0; i < questions.length; i++) {
+          let userAnswer = prompt(questions[i].prompt);
+          if (!userAnswer) userAnswer = ""; // Handle empty inputs
+
+          // Case-insensitive comparison
+          if (userAnswer.toLowerCase() === questions[i].answer.toLowerCase()) {
+            console.log("✅ Correct!");
+            score++;
+          } else {
+            console.log(
+              `❌ Incorrect! The correct answer is "${questions[i].answer}".`
+            );
+            incorrect.push({
+              question: questions[i].prompt,
+              yourAnswer: userAnswer,
+              correctAnswer: questions[i].answer,
+            });
+          }
+        }
+
+        // --- SHOW RESULTS ---
+        console.log(`\n🎯 Quiz Completed!`);
+        console.log(`Your total score: ${score}/${questions.length}`);
+
+        if (incorrect.length > 0) {
+          console.log("\nHere are the questions you got wrong:");
+          incorrect.forEach((item, index) => {
+            console.log(`${index + 1}. ${item.question}`);
+            console.log(`   Your answer: ${item.yourAnswer}`);
+            console.log(`   Correct answer: ${item.correctAnswer}\n`);
+          });
+        } else {
+          console.log("Perfect score! 🎉 Well done!");
+        }
+
+        // --- REPLAY OPTION ---
+        let again = prompt("Would you like to retake the quiz? (yes/no)");
+        playAgain = again && again.toLowerCase() === "yes";
+      } while (playAgain);
+
+      console.log("\nThanks for playing the JavaScript Quiz!");
+    </script> 
+
+    </script>
+</body>
+</html>
